@@ -97,16 +97,16 @@ def print_result(result: dict):
     print("=" * 60)
     print(f"  엔진       : {result.get('engine', '-')}")
     print(f"  상태 코드   : {result.get('status_code', '-')}")
-    print(f"  성공 여부   : {'✅ 성공' if result.get('success') else '❌ 실패'}")
+    print(f"  성공 여부   : {'성공' if result.get('success') else '실패'}")
     print(f"  처리 시간   : {result.get('elapsed_seconds', '-')}초")
     print(f"  음성 파일   : {result.get('audio_file', '-')}")
     print(f"  파일 크기   : {result.get('audio_size_bytes', 0):,} bytes")
     
     if result.get("success"):
-        print(f"\n  📝 인식 결과:")
+        print(f"\n  인식 결과:")
         print(f"  {result.get('recognized_text', '')}")
     else:
-        print(f"\n  ⚠️ 오류:")
+        print(f"\n  오류:")
         print(f"  {result.get('error', '알 수 없는 오류')}")
     
     print("=" * 60)

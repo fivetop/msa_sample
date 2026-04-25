@@ -105,6 +105,46 @@ sequenceDiagram
     GW-->>C: 회의록 반환
 ```
 
+
+### 2.3 상세 로직 흐름도 (Detailed Logic Flow)
+
+```mermaid
+graph TD
+    Start([회의 시작]) --> Prep[의사일정 및 참석자 확인]
+    Prep --> Audio[음성 입력 수집]
+    
+    Audio --> IsVoice{음성 감지?}
+    IsVoice -- No --> Wait[대기 및 노이즈 제거]
+    Wait --> IsVoice
+    
+    IsVoice -- Yes --> STT[STT 엔진 호출: ETRI/Whisper]
+    STT --> Conf{인식 신뢰도 > 80%?}
+    
+    Conf -- No --> Flag[수동 교정 플래그 표시]
+    Conf -- Yes --> Save[발언 데이터 저장: Speech DB]
+    
+    Flag --> Save
+    Save --> MeetingEnd{회의 종료?}
+    
+    MeetingEnd -- No --> Audio
+    MeetingEnd -- Yes --> Aggregate[서비스 간 데이터 통합: Feign]
+    
+    Aggregate --> GenMinutes[회의록 초안 자동 생성]
+    GenMinutes --> Review{관리자 검토?}
+    
+    Review -- 수정필요 --> Edit[회의록 수정/편집]
+    Edit --> Review
+    
+    Review -- 확정 --> Publish([회의록 공개 및 배포])
+    
+    style IsVoice fill:#fff4dd,stroke:#d4a017
+    style Conf fill:#fff4dd,stroke:#d4a017
+    style MeetingEnd fill:#fff4dd,stroke:#d4a017
+    style Review fill:#fff4dd,stroke:#d4a017
+    style Start fill:#e1f5fe,stroke:#01579b
+    style Publish fill:#e1f5fe,stroke:#01579b
+```
+
 ---
 
 ## 3. 프로젝트 구조

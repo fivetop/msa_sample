@@ -87,23 +87,23 @@ def print_result(result: dict):
     print(f"  Whisper 음성인식 테스트 결과")
     print("=" * 60)
     print(f"  엔진       : {result.get('engine', '-')}")
-    print(f"  성공 여부   : {'✅ 성공' if result.get('success') else '❌ 실패'}")
+    print(f"  성공 여부   : {'성공' if result.get('success') else '실패'}")
     print(f"  모델 로드   : {result.get('model_load_seconds', '-')}초")
     print(f"  처리 시간   : {result.get('elapsed_seconds', '-')}초")
     print(f"  음성 파일   : {result.get('audio_file', '-')}")
     print(f"  감지 언어   : {result.get('language', '-')}")
     
     if result.get("success"):
-        print(f"\n  📝 인식 결과:")
+        print(f"\n  인식 결과:")
         print(f"  {result.get('recognized_text', '')}")
         
         segments = result.get("segments", [])
         if segments:
-            print(f"\n  📋 세그먼트 ({len(segments)}개):")
+            print(f"\n  세그먼트 ({len(segments)}개):")
             for seg in segments:
                 print(f"  [{seg['start']:.1f}s ~ {seg['end']:.1f}s] {seg['text']}")
     else:
-        print(f"\n  ⚠️ 오류: {result.get('error', '알 수 없는 오류')}")
+        print(f"\n  오류: {result.get('error', '알 수 없는 오류')}")
     
     print("=" * 60)
     

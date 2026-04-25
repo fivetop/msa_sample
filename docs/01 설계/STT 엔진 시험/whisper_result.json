@@ -1,0 +1,23 @@
+{
+  "engine": "OpenAI Whisper (medium)",
+  "model": "medium",
+  "model_load_seconds": 7.88,
+  "elapsed_seconds": 12.91,
+  "audio_file": "samples/sample_02.wav",
+  "audio_size_bytes": 448876,
+  "recognized_text": "존경하는 의장님 그리고 동료의원 여러분 농식품 바우처의 사용처 선정평가 항목 개선을 촉구하는 건의안을 발의합니다",
+  "language": "ko",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.6,
+      "text": "존경하는 의장님 그리고 동료의원 여러분"
+    },
+    {
+      "start": 3.6,
+      "end": 11.200000000000001,
+      "text": "농식품 바우처의 사용처 선정평가 항목 개선을 촉구하는 건의안을 발의합니다"
+    }
+  ],
+  "success": true
+}

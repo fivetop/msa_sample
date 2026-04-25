@@ -152,29 +152,41 @@
 ## 4. 전체 업무 흐름 (Workflow)
 
 ```mermaid
-graph LR
-    A[회의 준비] --> B[회의 진행]
-    B --> C[회의록 작성]
-    C --> D[회의록 공개]
-    
-    A1[의사일정 등록] --> A
-    A2[안건/의안 등록] --> A
-    A3[참석자 확인] --> A
-    A4[회의자료 배포] --> A
-    
-    B1[전자시나리오 운영] --> B
-    B2[발언 관리/음성인식] --> B
-    B3[전자투표/표결] --> B
-    B4[메신저/발언제어] --> B
-    
-    C1[AI 텍스트 자동변환] --> C
-    C2[초안 자동생성] --> C
-    C3[편집/교정] --> C
-    C4[검토/확정] --> C
-    
-    D1[홈페이지 업로드] --> D
-    D2[영상회의록 연계] --> D
-    D3[검색 서비스] --> D
+graph TD
+    %% 1단계: 준비 단계 (A)
+    A1[의사일정 등록] --> A_Gate[A: 회의 준비 완료]
+    A2[안건/의안 등록] --> A_Gate
+    A3[참석자 확인] --> A_Gate
+    A4[회의자료 배포] --> A_Gate
+
+    %% 2단계: 진행 단계 (B)
+    A_Gate --> B1[전자시나리오 운영]
+    A_Gate --> B2[발언 관리/음성인식]
+    A_Gate --> B3[전자투표/표결]
+    A_Gate --> B4[메신저/발언제어]
+
+    B1 & B2 & B3 & B4 --> B_Gate[B: 회의 진행 종료]
+
+    %% 3단계: 작성 단계 (C)
+    B_Gate --> C1[AI 텍스트 자동변환]
+    B_Gate --> C2[초안 자동생성]
+    B_Gate --> C3[편집/교정]
+    B_Gate --> C4[검토/확정]
+
+    C1 & C2 & C3 & C4 --> C_Gate[C: 회의록 확정]
+
+    %% 4단계: 공개 단계 (D)
+    C_Gate --> D1[홈페이지 업로드]
+    C_Gate --> D2[영상회의록 연계]
+    C_Gate --> D3[검색 서비스 제공]
+
+    D1 & D2 & D3 --> Finish([D: 최종 서비스 완료])
+
+    %% 스타일 정의
+    style A_Gate fill:#dbeafe,stroke:#3b82f6,stroke-width:2px
+    style B_Gate fill:#fff4dd,stroke:#d4a017,stroke-width:2px
+    style C_Gate fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style Finish fill:#e1f5fe,stroke:#01579b,stroke-width:3px
 ```
 
 ---
